@@ -2,32 +2,26 @@
 
 Public macOS builds of CustCLI. This repository publishes the program. It does not contain the source.
 
-The current release is [v0.1.0](https://github.com/MinhajSadik/cust/releases/tag/v0.1.0).
-
 ## Install
 
-Download the file for your Mac, plus `SHA256SUMS`, into one folder.
-
-Apple silicon:
+macOS:
 
 ```sh
-curl -L -o cust-aarch64-apple-darwin https://github.com/MinhajSadik/cust/releases/download/v0.1.0/cust-aarch64-apple-darwin
-curl -L -o SHA256SUMS https://github.com/MinhajSadik/cust/releases/download/v0.1.0/SHA256SUMS
-grep cust-aarch64-apple-darwin SHA256SUMS | shasum -a 256 -c
-chmod +x cust-aarch64-apple-darwin
-mv cust-aarch64-apple-darwin cust
+curl -fsSL https://raw.githubusercontent.com/MinhajSadik/cust/main/install.sh | bash
 ```
 
-Intel:
+Open a new terminal, then run `cust scan`.
 
-```sh
-curl -L -o cust-x86_64-apple-darwin https://github.com/MinhajSadik/cust/releases/download/v0.1.0/cust-x86_64-apple-darwin
-curl -L -o SHA256SUMS https://github.com/MinhajSadik/cust/releases/download/v0.1.0/SHA256SUMS
-grep cust-x86_64-apple-darwin SHA256SUMS | shasum -a 256 -c
-chmod +x cust-x86_64-apple-darwin
-mv cust-x86_64-apple-darwin cust
+Linux uses that same command. This release has no Linux build, so the installer stops and says so.
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/MinhajSadik/cust/main/install.ps1 | iex
 ```
 
-`cust scan` walks this Mac and lists cleanup-ready items. `cust scan /some/folder` limits the walk to that folder. This build reads metadata only. It does not delete or move files.
+This release has no Windows build, so the installer stops and says so.
+
+The current files are on [v0.1.0](https://github.com/MinhajSadik/cust/releases/tag/v0.1.0). `cust scan` walks this Mac and lists cleanup-ready items. `cust scan /some/folder` limits the walk to that folder. This build reads metadata only. It does not delete or move files.
 
 macOS may warn before opening these builds because they are not notarized.
